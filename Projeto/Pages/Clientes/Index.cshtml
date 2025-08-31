@@ -3,16 +3,24 @@
 @{
 }
 
-<h1>👨‍👨‍👦 Cadastro de Clientes</h1>
+<div class="d-flex justify-content-between align-items-center">
+    <h1>👨‍👨‍👦 Cadastro de Clientes</h1>
+    <a class="btn btn-success" role="button" asp-page="./Insert">Novo Cliente</a>
+</div>
 
 <div>
     
 
-    <table class="table">
+    <table class="table table-striped">
         <tr>
             <th>Nome</th>
             <th>Email</th>
-            <th></th>
+            <th>Data de Nascimento</th>
+            <th>Telefone</th>
+            <th>Cidade</th>
+            <th>Genero</th>
+            <th>Responsável</th>
+            <th>Ações</th>
         </tr>
         @foreach (var item in Model.Clientes)
         {
@@ -22,6 +30,28 @@
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DataNascimento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Telefone)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cidade)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Genero)
+                </td>
+                <td>
+                    @if (item.UsuarioResponsavel != null)
+                    {
+                        @Html.DisplayFor(modelItem => item.UsuarioResponsavel.Nome)
+                    }
+                    else
+                    {
+                        <span class="text-muted">Não definido</span>
+                    }
                 </td>
                 <td>
                     <a asp-page="./Edit" asp-route-id="@item.Id">✏</a> |

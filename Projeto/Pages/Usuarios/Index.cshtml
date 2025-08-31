@@ -1,0 +1,52 @@
+@page
+@model Projeto.Pages.Usuarios.IndexModel
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h4>👥 Usuários</h4>
+    <a asp-page="Insert" class="btn btn-success" role="button">Novo Usuário</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Login</th>
+            <th>Nome</th>
+            <th>Administrador</th>
+            <th>Ativo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model.Usuarios)
+        {
+            <tr>
+                <td>@usuario.Id</td>
+                <td>@usuario.Login</td>
+                <td>@usuario.Nome</td>
+                <td>
+                    @if (usuario.IsAdministrador)
+                    {
+                        <span class="badge badge-success">Sim</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-secondary">Não</span>
+                    }
+                </td>
+                <td>
+                    @if (usuario.IsAtivo)
+                    {
+                        <span class="badge badge-success">Sim</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-danger">Não</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

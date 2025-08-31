@@ -1,26 +1,53 @@
-using Dapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Projeto.Core.Entity;
+using Projeto.Core.Infrastructure.Database;
+using Projeto.Core.Services;
 using System.ComponentModel.DataAnnotations;
-using System.Data.SQLite;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Projeto.Pages.Clientes
 {
     public class EditModel : PageModel
     {
+        private readonly ICrudService<Cliente> _clienteService;
+        private readonly UsuarioService _usuarioService;
+
         [BindProperty]
         public Cliente Cliente { get; set; }
 
         public string Erro { get; set; }
 
+        public List<SelectListItem> Generos { get; set; } = new List<SelectListItem>
+        {
+            new SelectListItem { Value = "Masculino", Text = "Masculino" },
+            new SelectListItem { Value = "Feminino", Text = "Feminino" },
+        };
+
+        public List<SelectListItem> Usuarios { get; set; }
+
+        public EditModel(ICrudService<Cliente> clienteService, UsuarioService usuarioService)
+        {
+            _clienteService = clienteService;
+            _usuarioService = usuarioService;
+        }
+
         public void OnGet(int id)
         {
-            using var connection = new SQLiteConnection($"Data Source=banco.db");
+            this.Cliente = _clienteService.GetById(id);
+            
+            if (this.Cliente == null)
+            {
+                // Cliente não encontrado
+                this.Erro = "Cliente não encontrado";
+            }
 
-            this.Cliente = connection.Query<Cliente>("SELECT id, nome, data_nascimento as dataNascimento, email FROM cliente").FirstOrDefault();
-
+            // Carrega as listas de seleção
+            Usuarios = _usuarioService.GetUsuariosAtivos()
+                .Select(u => new SelectListItem { Value = u.Id.ToString(), Text = u.Nome })
+                .ToList();
         }
 
         public IActionResult OnPost(int id)
@@ -32,9 +59,11 @@ namespace Projeto.Pages.Clientes
                     return Page();
                 }
 
-                using var connection = new SQLiteConnection($"Data Source=banco.db");
-
-                connection.Execute("UPDATE cliente SET nome = @Nome, email = @Email WHERE id = @Id", this.Cliente);
+                // Atualiza o ID do cliente para garantir que está correto
+                this.Cliente.Id = id;
+                
+                // Atualiza o cliente usando o serviço
+                _clienteService.Update(this.Cliente);
 
                 // TODO: exibir mensagem de "Registro atualizado com sucesso."
 

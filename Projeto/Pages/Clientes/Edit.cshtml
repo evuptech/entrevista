@@ -5,7 +5,7 @@
 
 <p class="text-danger">@Model.Erro</p>
 
-<div class="row">
+<div class="d-flex flex-column justify-content-between">
     <h4>✏ Edição de Cliente</h4>
     <hr />
 
@@ -27,6 +27,30 @@
             @Html.LabelFor(m => m.Cliente.DataNascimento)
             @Html.TextBoxFor(m => m.Cliente.DataNascimento, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Cliente.DataNascimento)
+        </div>
+
+         <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Telefone)
+            @Html.TextBoxFor(m => m.Cliente.Telefone, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Cliente.Telefone)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Cidade)
+            @Html.TextBoxFor(m => m.Cliente.Cidade, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Cliente.Cidade)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Genero)
+            @Html.DropDownListFor(m => m.Cliente.Genero, Model.Generos, "Selecione...", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Cliente.Genero)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.UsuarioResponsavelId)
+            @Html.DropDownListFor(m => m.Cliente.UsuarioResponsavelId, Model.Usuarios, "Selecione...", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Cliente.UsuarioResponsavelId)
         </div>
 
         <div class="form-group">

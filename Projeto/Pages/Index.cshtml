@@ -7,6 +7,17 @@
 <div class="text-center">
     <h1 class="display-4">Bem vindo 🙋‍♂️</h1>
     <p class="lead">Caro amigo, este projeto foi desenvolvido com o intuito de testar suas habilidades com programação. Não se preocupe com os detalhes, queremos apenas verificar o seu nível de entendimento das prevalentes funções do dia-a-dia. Boa sorte!!</p>
+    
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="alert alert-info">
+            <strong>Usuário:</strong> @User.FindFirst("Nome")?.Value
+            @if (User.HasClaim("IsAdministrador", "True"))
+            {
+                <span class="badge badge-success ml-2">Administrador</span>
+            }
+        </div>
+    }
 </div>
 
 <!-- TODO: coloque seu nome aqui -->

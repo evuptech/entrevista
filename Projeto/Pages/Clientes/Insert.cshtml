@@ -2,3 +2,60 @@
 @model Projeto.Pages.Clientes.InsertModel
 @{
 }
+
+<p class="text-danger">@Model.Erro</p>
+
+<div class="container d-flex flex-column just-content-center">
+    <h4 class="col">✏ Novo Cliente</h4>
+
+    <form method="post" class="col">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Nome)
+            @Html.TextBoxFor(m => m.Cliente.Nome, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Cliente.Nome)
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Email)
+            @Html.TextBoxFor(m => m.Cliente.Email, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Cliente.Email)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.DataNascimento)
+            @Html.TextBoxFor(m => m.Cliente.DataNascimento, "{0:yyyy-MM-dd}",
+            new { @class = "form-control", type = "date" })
+            @Html.ValidationMessageFor(model => model.Cliente.DataNascimento)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Telefone)
+            @Html.TextBoxFor(m => m.Cliente.Telefone, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Cliente.Telefone)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Cidade)
+            @Html.TextBoxFor(m => m.Cliente.Cidade, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Cliente.Cidade)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.Genero)
+            @Html.DropDownListFor(m => m.Cliente.Genero, Model.Generos, "Selecione...", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Cliente.Genero)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Cliente.UsuarioResponsavelId)
+            @Html.DropDownListFor(m => m.Cliente.UsuarioResponsavelId, Model.Usuarios, "Selecione...", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Cliente.UsuarioResponsavelId)
+        </div>
+
+        <div class="form-group">
+            @Html.HiddenFor(model => model.Cliente.Id)
+            <input type="submit" value="Cadastrar" class="btn btn-success" /> |
+            <a asp-page="./Index">Voltar para Lista</a>
+        </div>
+    </form>
+</div>

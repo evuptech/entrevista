@@ -1,22 +1,25 @@
-using Dapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Projeto.Core.Entity;
+using Projeto.Core.Infrastructure.Database;
 using System.Collections.Generic;
-using System.Data.SQLite;
-using System.Linq;
 
 namespace Projeto.Pages.Clientes
 {
     public class IndexModel : PageModel
     {
+        private readonly ICrudService<Cliente> _clienteService;
+        
         public List<Cliente> Clientes { get; set; }
+
+        public IndexModel(ICrudService<Cliente> clienteService)
+        {
+            _clienteService = clienteService;
+        }
+
         public void OnGet()
         {
-            using var connection = new SQLiteConnection($"Data Source=banco.db");
-
-            this.Clientes = connection.Query<Cliente>("SELECT id, nome, data_nascimento as dataNascimento, email FROM cliente").ToList();
-
+            this.Clientes = _clienteService.GetAll();
         }
     }
 }

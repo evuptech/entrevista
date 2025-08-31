@@ -11,11 +11,17 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Entity\Cliente.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Entity\Tarefa.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Entity\Usuario.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Database\IEntity.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Database\ICrudService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Database\IDatabaseConnection.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Database\SQLiteDatabaseConnection.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\BaseCrudService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Database\DatabaseMigrationService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Exceptions\BusinessException.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\TarefaService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\ClienteService.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Database\ICrudService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\UsuarioService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="$(MSBuildThisFileDirectory)Infrastructure\Database\" />

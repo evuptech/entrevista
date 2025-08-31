@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Configuration;
+using Projeto.Core.Services;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -19,41 +19,45 @@ namespace Projeto.Pages
 
         public string Message { get; set; }
 
-        private const string _USERNAME = "admin";
-        private const string _PASSWORD = "admin";
+        private readonly UsuarioService _usuarioService;
 
-        public LoginModel()
+        public LoginModel(UsuarioService usuarioService)
         {
+            _usuarioService = usuarioService;
         }
 
         public async Task OnGet()
         {
-            UserName = _USERNAME;
-            Password = _PASSWORD;
-
             await HttpContext.SignOutAsync();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
+            if (string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
+            {
+                Message = "Usuário e senha são obrigatórios";
+                return Page();
+            }
 
-
-            if (UserName == _USERNAME && Password == _PASSWORD)
+            var usuario = _usuarioService.Authenticate(UserName, Password);
+            
+            if (usuario != null)
             {
                 var claims = new List<Claim>
                 {
-                    new Claim(ClaimTypes.Name, UserName)
+                    new Claim(ClaimTypes.Name, usuario.Login),
+                    new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
+                    new Claim("Nome", usuario.Nome),
+                    new Claim("IsAdministrador", usuario.IsAdministrador.ToString())
                 };
 
                 var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                 await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
                     
                 return RedirectToPage("/Index");
-                
             }
 
-            Message = "Usu�rio ou senha inv�lidos";
-
+            Message = "Usuário ou senha inválidos";
             return Page();
         }
     }

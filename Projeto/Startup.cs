@@ -40,12 +40,31 @@ namespace Projeto
                 cookieOptions.LoginPath = "/Login";
             });
 
+            // Regra para apenas o Admin
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy("AdminOnly", policy =>
+                    policy.RequireClaim("IsAdministrador", "True"));
+            });
+
             services.AddRazorPages(options => { 
                 options.Conventions.AuthorizeFolder("/");
                 options.Conventions.AllowAnonymousToPage("/Login");
+                options.Conventions.AuthorizePage("/Usuarios/Index", "AdminOnly");
+                options.Conventions.AuthorizePage("/Usuarios/Insert", "AdminOnly");
             }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
 
+            // Registra serviços de banco de dados primeiro
+            services.AddScoped<IDatabaseConnection, SQLiteDatabaseConnection>();
+            
+            // Registra serviços de negócio
             services.AddScoped<ICrudService<Tarefa>, TarefaService>();
+            services.AddScoped<ICrudService<Cliente>, ClienteService>();
+            services.AddScoped<ICrudService<Usuario>, UsuarioService>();
+            services.AddScoped<UsuarioService>();
+            
+            // Registra o serviço de migration por último (depende dos outros)
+            services.AddScoped<DatabaseMigrationService>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -58,7 +77,6 @@ namespace Projeto
             else
             {
                 app.UseExceptionHandler("/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
@@ -75,6 +93,18 @@ namespace Projeto
             {
                 endpoints.MapRazorPages();
             });
+
+            // Executa as migrations do banco de dados
+            try
+            {
+                var migrationService = serviceProvider.GetService<DatabaseMigrationService>();
+                migrationService?.RunMigrations();
+            }
+            catch (Exception ex)
+            {
+                // Log do erro (em produção, usar um sistema de logging apropriado)
+                Console.WriteLine($"Erro ao executar migrations: {ex.Message}");
+            }
         }
     }
 }
